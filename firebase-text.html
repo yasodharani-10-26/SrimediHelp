@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SriMediHelp Firebase Test</title>
+</head>
+<body>
+  <h2>SriMediHelp Firebase Connection</h2>
+  <p id="status">Checking connection...</p>
+
+  <script type="module">
+    import { db } from "./firebase.js";
+
+    document.getElementById("status").textContent =
+      "Firebase initialized successfully!";
+  </script>
+</body>
+</html>
