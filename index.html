@@ -1,471 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#c91d35">
+<meta name="description" content="SriMediHelp - Emergency health assistance, first aid and nearby hospital finder.">
 
-<title>MediHelp - Emergency Health Assist</title>
+<title>SriMediHelp | Emergency Health Assist</title>
+
+<link rel="manifest" href="./manifest.json">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --red: #c91d35;
+  --dark-red: #a91429;
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --text: #24283a;
+  --muted: #73798b;
+  --border: #e9eaf0;
+  --green: #16875c;
+  --shadow: 0 8px 25px rgba(30,35,60,.06);
 }
 
-:root {
-    --red: #d71920;
-    --red-dark: #b51218;
-    --text: #292832;
-    --muted: #777784;
-    --background: #faf9fb;
-    --border: #f0e9eb;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 85px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 85px;
 }
 
-button, a, textarea {
-    font: inherit;
+button, input, textarea, select {
+  font: inherit;
 }
 
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
-/* HEADER */
-
 .navbar {
-    height: 70px;
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+  height: 70px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 21px;
-    font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 .logo-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: var(--red);
-    color: white;
-    display: grid;
-    place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--red);
+  color: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
 }
 
 .call-button {
-    background: var(--red);
-    color: white;
-    padding: 11px 17px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 14px;
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: bold;
 }
-
-/* MAIN CONTAINER */
 
 .container {
-    width: 100%;
-    max-width: 900px;
-    margin: auto;
-    padding: 24px 20px;
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  padding: 25px 20px;
 }
 
-/* SOS SECTION */
-
 .hero {
-    text-align: center;
-    padding: 25px 0 35px;
+  text-align: center;
+  padding: 25px 0 30px;
+}
+
+.hero h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .sos-button {
-    width: 190px;
-    height: 190px;
-    border: none;
-    border-radius: 50%;
-    background: var(--red);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    margin: auto;
-    font-size: 31px;
-    font-weight: 800;
-    box-shadow: 0 12px 35px #d7192026;
-    transition: transform .2s;
+  width: 175px;
+  height: 175px;
+  border: 9px solid #f8dce1;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px auto;
+  box-shadow: 0 10px 35px #c91d3530;
+  font-size: 30px;
+  font-weight: 800;
+  transition: .2s;
 }
 
 .sos-button:hover {
-    background: var(--red-dark);
-    transform: scale(1.025);
+  transform: scale(1.04);
+  background: var(--dark-red);
 }
 
-.warning-icon {
-    font-size: 43px;
+.sos-button span:first-child {
+  font-size: 38px;
 }
 
-.hero-description {
-    max-width: 300px;
-    margin: 23px auto 0;
-    color: var(--muted);
-    line-height: 1.6;
-    font-size: 15px;
+.sos-caption {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
 }
-
-/* FEATURE CARDS */
 
 .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 20px 0 38px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0 35px;
 }
 
 .feature-card {
-    min-width: 0;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 17px;
-    min-height: 155px;
-    padding: 18px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    text-align: center;
-    color: var(--text);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  min-height: 145px;
+  padding: 18px 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.feature-card:hover {
+  border-color: #e4a0aa;
+  transform: translateY(-3px);
 }
 
 .feature-icon {
-    color: #a34b51;
-    font-size: 29px;
+  font-size: 30px;
 }
 
 .feature-card strong {
-    font-size: 13px;
+  font-size: 13px;
 }
 
 .feature-card small {
-    max-width: 130px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.5;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
-/* QUICK SYMPTOMS */
-
-.symptoms-section h2 {
-    font-size: 16px;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
+.section-heading {
+  font-size: 17px;
+  margin-bottom: 17px;
 }
 
 .symptoms-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 .symptom-card {
-    min-height: 120px;
-    border: 1px solid transparent;
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 15px 5px;
-    transition: transform .2s;
-}
-
-.symptom-card:hover {
-    transform: translateY(-3px);
+  min-height: 115px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 15px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 13px;
 }
 
 .symptom-card span {
-    font-size: 31px;
+  font-size: 29px;
 }
 
-.symptom-card strong {
-    font-size: 13px;
+.chest { background: #fff0f2; color: #a91429; }
+.head { background: #f5efff; color: #7045a5; }
+.fracture { background: #fff5ed; color: #a66a36; }
+.breathing { background: #edf4ff; color: #3761a7; }
+.fever { background: #fff9e8; color: #96702c; }
+.seizure { background: #effaf3; color: #268254; }
+
+.screen {
+  animation: fade .2s ease;
 }
 
-.chest {
-    color: #a34249;
-    background: #fff7f7;
+@keyframes fade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-.head {
-    color: #7650aa;
-    background: #faf6ff;
-}
-
-.fracture {
-    color: #a66a4b;
-    background: #fff8f3;
-}
-
-.breathing {
-    color: #526bb0;
-    background: #f4f7ff;
-}
-
-.fever {
-    color: #9b7a39;
-    background: #fffbed;
-}
-
-.seizure {
-    color: #3f8463;
-    background: #f1fbf5;
-}
-
-/* CONTENT SCREENS */
 
 .back-button {
-    border: none;
-    background: transparent;
-    color: var(--red);
-    font-weight: bold;
-    margin-bottom: 25px;
-    padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--red);
+  font-weight: bold;
+  margin-bottom: 22px;
+  padding: 8px 0;
 }
 
 .content-title {
-    font-size: 28px;
-    margin-bottom: 10px;
+  font-size: 27px;
+  margin-bottom: 10px;
 }
 
 .subtitle {
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 22px;
-    font-size: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
 }
 
-.location-status {
-    background: #f1f3f7;
-    color: #626779;
-    padding: 13px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    font-size: 12px;
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
 }
 
-.secondary-button {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 22px;
-    font-weight: bold;
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
 }
 
-#symptomsInput {
-    width: 100%;
-    min-height: 130px;
-    resize: vertical;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: white;
-    outline: none;
-    margin: 10px 0 17px;
-    line-height: 1.6;
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-#symptomsInput:focus {
-    border-color: #d98b8f;
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 17px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--red);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
 }
 
 .primary-button {
-    width: 100%;
-    padding: 16px;
-    background: var(--red);
-    border: none;
-    color: white;
-    border-radius: 13px;
-    font-weight: bold;
+  width: 100%;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-weight: bold;
 }
 
-.emergency-call {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    color: #94484d;
-    background: #fff5f5;
-    padding: 17px 10px;
-    border: 1px solid #f6e4e4;
-    border-radius: 13px;
-    margin-top: 18px;
-    font-size: 13px;
-    font-weight: bold;
+.primary-button:hover {
+  background: var(--dark-red);
 }
 
-.help-result {
-    padding: 18px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-top: 20px;
-    font-size: 13px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
+.secondary-button {
+  width: 100%;
+  padding: 13px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: bold;
+  margin-bottom: 17px;
+  color: var(--text);
 }
 
-.aid-card, .hospital-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 19px;
-    margin-bottom: 13px;
+.location-status {
+  padding: 14px;
+  background: #eef2f8;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 15px;
+  line-height: 1.5;
 }
 
-.aid-card h3, .hospital-card h3 {
-    margin-bottom: 10px;
-    font-size: 15px;
+.emergency-note {
+  background: #fff0f2;
+  border: 1px solid #f6d5da;
+  color: #a91429;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.aid-card p, .hospital-card p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 13px;
+.call-link {
+  display: block;
+  text-align: center;
+  color: var(--red);
+  background: #fff1f3;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-.hospital-card a {
-    display: inline-block;
-    margin-top: 12px;
-    color: var(--red);
-    font-weight: bold;
-    text-decoration: none;
-    font-size: 13px;
+.result-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 19px;
+  border-radius: 14px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
-/* BOTTOM NAVIGATION */
+.result-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--red);
+  font-weight: bold;
+}
+
+.aid-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin-bottom: 13px;
+  overflow: hidden;
+}
+
+.aid-card summary {
+  padding: 18px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.aid-content {
+  padding: 0 18px 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.aid-content strong {
+  color: var(--text);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-grid > div {
+  min-width: 0;
+}
+
+.profile-info {
+  background: #f5f7fb;
+  padding: 13px;
+  border-radius: 11px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
 
 .bottom-nav {
-    position: fixed;
-    z-index: 10;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    min-height: 72px;
-    padding: 9px 12px max(9px, env(safe-area-inset-bottom));
-    background: #fffffff7;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 73px;
+  background: #fffffffa;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 20;
 }
 
 .nav-item {
-    min-width: 75px;
-    background: transparent;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    color: #85828c;
+  background: transparent;
+  border: none;
+  color: #85899a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 60px;
+  padding: 7px;
 }
 
 .nav-item span {
-    font-size: 25px;
+  font-size: 22px;
 }
 
 .nav-item small {
-    font-size: 11px;
+  font-size: 11px;
 }
 
 .nav-item.active {
-    color: var(--red);
+  color: var(--red);
+  font-weight: bold;
 }
-
-/* NOTIFICATIONS */
 
 .toast {
-    position: fixed;
-    left: 20px;
-    right: 20px;
-    bottom: 90px;
-    z-index: 30;
-    max-width: 500px;
-    margin: auto;
-    background: #292832;
-    color: white;
-    padding: 15px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    box-shadow: 0 8px 30px #0002;
+  position: fixed;
+  bottom: 90px;
+  left: 15px;
+  right: 15px;
+  max-width: 480px;
+  margin: auto;
+  background: #292d3b;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  z-index: 50;
+  line-height: 1.5;
 }
 
-/* MOBILE RESPONSIVE */
-
-@media (min-width: 700px) {
-    .hero {
-        padding-top: 40px;
-        padding-bottom: 45px;
-    }
-
-    .sos-button {
-        width: 210px;
-        height: 210px;
-    }
-
-    .symptom-card {
-        min-height: 145px;
-    }
+.online-indicator {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
 }
 
-@media (max-width: 380px) {
-    .container {
-        padding-left: 13px;
-        padding-right: 13px;
-    }
+@media(max-width: 550px) {
+  .container {
+    padding: 20px 13px;
+  }
 
-    .sos-button {
-        width: 165px;
-        height: 165px;
-    }
+  .navbar {
+    padding: 0 13px;
+  }
 
-    .feature-grid,
-    .symptoms-grid {
-        gap: 8px;
-    }
+  .logo {
+    font-size: 18px;
+  }
 
-    .symptom-card strong {
-        font-size: 11px;
-    }
+  .feature-grid {
+    gap: 8px;
+  }
+
+  .feature-card {
+    min-height: 135px;
+    padding: 12px 5px;
+  }
+
+  .feature-card strong {
+    font-size: 11px;
+  }
+
+  .feature-card small {
+    font-size: 10px;
+  }
+
+  .symptoms-grid {
+    gap: 8px;
+  }
+
+  .symptom-card {
+    min-height: 105px;
+    font-size: 11px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(min-width: 700px) {
+  .hero {
+    padding-top: 35px;
+  }
+
+  .sos-button {
+    width: 195px;
+    height: 195px;
+  }
 }
 </style>
 </head>
@@ -473,497 +547,830 @@ button {
 <body>
 
 <header class="navbar">
-    <div class="logo">
-        <span class="logo-icon">♥</span>
-        <span>MediHelp</span>
-    </div>
-
-    <a href="tel:112" class="call-button">☎ 112</a>
+  <div class="logo">
+    <span class="logo-icon">♥</span>
+    <span>SriMediHelp</span>
+  </div>
+  <a href="tel:112" class="call-button">☎ Call 112</a>
 </header>
 
 <main class="container">
 
-    <!-- HOME -->
+<!-- HOME SCREEN -->
+<section id="homeScreen" class="screen">
 
-    <section id="homeScreen">
+  <div class="hero">
+    <h1>Your Health, Our Priority</h1>
+    <p>Emergency health assistance whenever you need it.</p>
 
-        <div class="hero">
+    <button class="sos-button" id="sosButton" aria-label="Emergency SOS">
+      <span>⚠</span>
+      <span>SOS</span>
+    </button>
 
-            <button id="sosButton" class="sos-button">
-                <span class="warning-icon">⚠</span>
-                <span>SOS</span>
-            </button>
+    <p class="sos-caption">TAP TO ACCESS EMERGENCY HELP</p>
+  </div>
 
-            <p class="hero-description">
-                Tap for immediate health assistance
-                & nearby hospitals
-            </p>
+  <div class="feature-grid">
 
-        </div>
+    <button class="feature-card" data-screen="firstAidScreen">
+      <span class="feature-icon">✚</span>
+      <strong>First Aid</strong>
+      <small>Emergency first-aid instructions</small>
+    </button>
 
-        <div class="feature-grid">
+    <button class="feature-card" data-screen="hospitalScreen">
+      <span class="feature-icon">🏥</span>
+      <strong>Nearby Hospitals</strong>
+      <small>Find hospitals using GPS</small>
+    </button>
 
-            <button class="feature-card" id="firstAidButton">
-                <span class="feature-icon">♧</span>
-                <strong>First Aid Tips</strong>
-                <small>Instant relief suggestions</small>
-            </button>
+    <button class="feature-card" data-screen="profileScreen">
+      <span class="feature-icon">🩺</span>
+      <strong>Medical Profile</strong>
+      <small>Save important health details</small>
+    </button>
 
-            <button class="feature-card" id="hospitalButton">
-                <span class="feature-icon">◎</span>
-                <strong>Nearby Hospitals</strong>
-                <small>GPS-based hospital finder</small>
-            </button>
+  </div>
 
-            <div class="feature-card">
-                <span class="feature-icon">◷</span>
-                <strong>Save Time</strong>
-                <small>Every second matters</small>
-            </div>
+  <h2 class="section-heading">Quick Symptom Selection</h2>
 
-        </div>
+  <div class="symptoms-grid">
 
-        <section class="symptoms-section">
+    <button class="symptom-card chest" data-symptom="Chest pain">
+      <span>❤️</span>
+      Chest Pain
+    </button>
 
-            <h2>QUICK SYMPTOMS</h2>
+    <button class="symptom-card head" data-symptom="Head injury">
+      <span>🧠</span>
+      Head Injury
+    </button>
 
-            <div class="symptoms-grid">
+    <button class="symptom-card fracture" data-symptom="Possible fracture">
+      <span>🦴</span>
+      Fracture
+    </button>
 
-                <button class="symptom-card chest"
-                        data-symptom="Chest Pain">
-                    <span>♡</span>
-                    <strong>Chest Pain</strong>
-                </button>
+    <button class="symptom-card breathing" data-symptom="Breathing difficulty">
+      <span>🌬️</span>
+      Breathing
+    </button>
 
-                <button class="symptom-card head"
-                        data-symptom="Head Injury">
-                    <span>♧</span>
-                    <strong>Head Injury</strong>
-                </button>
+    <button class="symptom-card fever" data-symptom="High fever">
+      <span>🌡️</span>
+      High Fever
+    </button>
 
-                <button class="symptom-card fracture"
-                        data-symptom="Fracture">
-                    <span>♢</span>
-                    <strong>Fracture</strong>
-                </button>
+    <button class="symptom-card seizure" data-symptom="Seizure">
+      <span>⚡</span>
+      Seizure
+    </button>
 
-                <button class="symptom-card breathing"
-                        data-symptom="Breathing Difficulty">
-                    <span>≋</span>
-                    <strong>Breathing</strong>
-                </button>
+  </div>
 
-                <button class="symptom-card fever"
-                        data-symptom="High Fever">
-                    <span>♨</span>
-                    <strong>High Fever</strong>
-                </button>
+  <p class="online-indicator" id="networkStatus">● Checking connection...</p>
 
-                <button class="symptom-card seizure"
-                        data-symptom="Seizure">
-                    <span>ϟ</span>
-                    <strong>Seizure</strong>
-                </button>
+</section>
 
-            </div>
-        </section>
-    </section>
+<!-- SYMPTOM CHECKER -->
+<section id="symptomScreen" class="screen hidden">
 
-    <!-- SYMPTOM SCREEN -->
+  <button class="back-button" data-home>← Back to Home</button>
 
-    <section id="symptomScreen" class="hidden">
+  <h1 class="content-title">Symptom Checker</h1>
 
-        <button class="back-button" id="backButton">
-            ← Back to Home
-        </button>
+  <p class="subtitle">
+    Describe what is happening to receive basic safety guidance.
+    This tool does not diagnose medical conditions.
+  </p>
 
-        <h1 class="content-title">What's wrong?</h1>
+  <div class="emergency-note">
+    <strong>⚠ Emergency warning</strong><br>
+    If someone has severe chest pain, serious breathing difficulty,
+    stroke symptoms, unconsciousness or another life-threatening
+    condition, call 112 immediately. Do not wait for this checker.
+  </div>
 
-        <p class="subtitle">
-            Describe your symptoms to find appropriate next steps.
-        </p>
+  <form id="symptomForm">
 
-        <div id="locationStatus" class="location-status">
-            📍 Location unavailable
-        </div>
+    <label for="symptomsInput">Describe your symptoms</label>
 
-        <button id="locationButton" class="secondary-button">
-            📍 Get My Location
-        </button>
+    <textarea
+      id="symptomsInput"
+      placeholder="Example: I have a headache and fever..."
+      maxlength="1000"
+      required></textarea>
 
-        <form id="symptomForm">
+    <button class="primary-button" type="submit">
+      Check Safety Guidance
+    </button>
 
-            <label for="symptomsInput">
-                Describe your symptoms
-            </label>
+  </form>
 
-            <textarea
-                id="symptomsInput"
-                placeholder="Describe your symptoms..."
-                required
-                maxlength="1000"></textarea>
+  <div id="symptomResult" class="result-card hidden" aria-live="polite"></div>
 
-            <button type="submit" class="primary-button">
-                ➤ Get Help Now
-            </button>
+  <a class="call-link" href="tel:112">☎ Call Emergency Services – 112</a>
 
-        </form>
+</section>
 
-        <a href="tel:112" class="emergency-call">
-            ☎ Life threatening? Call 112 NOW
-        </a>
+<!-- FIRST AID -->
+<section id="firstAidScreen" class="screen hidden">
 
-        <div id="helpResult" class="help-result hidden"></div>
+  <button class="back-button" data-home>← Back to Home</button>
 
-    </section>
+  <h1 class="content-title">First Aid Guide</h1>
 
-    <!-- FIRST AID SCREEN -->
+  <p class="subtitle">
+    Basic first-aid information for common emergencies.
+    Call 112 when immediate medical assistance is needed.
+  </p>
 
-    <section id="firstAidScreen" class="hidden">
+  <div class="emergency-note">
+    First aid is temporary assistance, not a replacement for
+    professional medical treatment. Follow emergency dispatch
+    instructions.
+  </div>
 
-        <button class="back-button" id="firstAidBack">
-            ← Back to Home
-        </button>
+  <details class="aid-card">
+    <summary>❤️ Chest Pain / Suspected Heart Attack</summary>
+    <div class="aid-content">
+      1. Call 112 immediately for new or severe chest pain.<br>
+      2. Stop physical activity and help the person rest comfortably.<br>
+      3. Loosen tight clothing.<br>
+      4. Monitor breathing and responsiveness.<br>
+      5. Follow the emergency dispatcher's instructions.<br>
+      <strong>Do not let the person drive themselves.</strong>
+    </div>
+  </details>
 
-        <h1 class="content-title">First Aid Tips</h1>
+  <details class="aid-card">
+    <summary>🩸 Severe Bleeding</summary>
+    <div class="aid-content">
+      1. Call 112 for severe bleeding.<br>
+      2. Apply firm, continuous pressure using clean cloth or gauze.<br>
+      3. Do not repeatedly lift the cloth to check the wound.<br>
+      4. If blood soaks through, add more material on top.<br>
+      5. Follow emergency medical instructions.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>❤️ Chest Pain</h3>
-            <p>
-                Call emergency services immediately for new or severe
-                chest pain. Stop exertion and rest while waiting for help.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>🔥 Burns</summary>
+    <div class="aid-content">
+      1. Move away from the source of heat if safe.<br>
+      2. Cool the burn under cool running water for 20 minutes.<br>
+      3. Remove jewellery or loose clothing near the area if it is not stuck.<br>
+      4. Do not apply ice, toothpaste, butter or creams.<br>
+      5. Seek medical attention for serious or extensive burns.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>🌬️ Breathing Difficulty</h3>
-            <p>
-                Call emergency services for severe breathing difficulty.
-                Help the person sit comfortably and follow the
-                emergency dispatcher's instructions.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>⚡ Seizure</summary>
+    <div class="aid-content">
+      1. Move nearby dangerous objects away.<br>
+      2. Protect the person's head with something soft.<br>
+      3. Do not restrain their movements.<br>
+      4. Never put anything in their mouth.<br>
+      5. Time the seizure.<br>
+      6. When possible, gently place them on their side after convulsions stop.<br>
+      7. Call 112 if it lasts 5 minutes or longer, repeats,
+      or the person has difficulty breathing or does not recover.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>🦴 Suspected Fracture</h3>
-            <p>
-                Keep the injured area still and supported.
-                Do not attempt to straighten the bone.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>🦴 Suspected Fracture</summary>
+    <div class="aid-content">
+      1. Keep the injured area still.<br>
+      2. Support it in the position found.<br>
+      3. Do not try to straighten the bone.<br>
+      4. Do not move the person unnecessarily if a serious injury is suspected.<br>
+      5. Get medical help.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>🧠 Head Injury</h3>
-            <p>
-                Seek urgent medical care for a serious head injury.
-                Avoid unnecessary movement of the neck.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>🌬️ Breathing Difficulty / Choking</summary>
+    <div class="aid-content">
+      1. Call 112 for severe breathing difficulty.<br>
+      2. Help the person sit in a comfortable position.<br>
+      3. If choking and unable to cough, speak or breathe,
+      seek immediate emergency assistance.<br>
+      4. Follow the dispatcher's instructions for choking first aid.<br>
+      5. If the person becomes unresponsive, follow dispatcher
+      instructions for CPR.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>⚡ Seizure</h3>
-            <p>
-                Protect the person from nearby hazards. Do not restrain
-                them or put anything in their mouth. Time the seizure.
-                Call emergency services if it lasts 5 minutes or longer.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>🧠 Head Injury</summary>
+    <div class="aid-content">
+      1. Seek urgent medical attention for a serious head injury.<br>
+      2. Avoid unnecessary movement of the head and neck.<br>
+      3. Monitor consciousness and breathing.<br>
+      4. Do not give food or drink if consciousness is impaired.<br>
+      5. Call 112 for unconsciousness, repeated vomiting,
+      seizures or worsening symptoms.
+    </div>
+  </details>
 
-        <div class="aid-card">
-            <h3>🌡️ High Fever</h3>
-            <p>
-                Encourage fluids if the person is fully alert and can
-                swallow. Seek urgent help for confusion or breathing
-                difficulty.
-            </p>
-        </div>
+  <details class="aid-card">
+    <summary>🌡️ High Fever</summary>
+    <div class="aid-content">
+      1. Check the person's temperature if possible.<br>
+      2. Encourage fluids if fully alert and able to swallow.<br>
+      3. Keep them comfortable and avoid excessive clothing.<br>
+      4. Seek medical advice for persistent or concerning fever.<br>
+      5. Seek emergency help for confusion, seizures or breathing difficulty.
+    </div>
+  </details>
 
-    </section>
+  <details class="aid-card">
+    <summary>🚨 Stroke Warning Signs</summary>
+    <div class="aid-content">
+      Remember FAST:<br>
+      <strong>F – Face:</strong> Is one side of the face drooping?<br>
+      <strong>A – Arms:</strong> Is one arm weak?<br>
+      <strong>S – Speech:</strong> Is speech slurred or unusual?<br>
+      <strong>T – Time:</strong> Call 112 immediately.<br>
+      Note the time symptoms started. Do not wait for symptoms to improve.
+    </div>
+  </details>
 
-    <!-- HOSPITAL SCREEN -->
+</section>
 
-    <section id="hospitalScreen" class="hidden">
+<!-- HOSPITAL FINDER -->
+<section id="hospitalScreen" class="screen hidden">
 
-        <button class="back-button" id="hospitalBack">
-            ← Back to Home
-        </button>
+  <button class="back-button" data-home>← Back to Home</button>
 
-        <h1 class="content-title">Nearby Hospitals</h1>
+  <h1 class="content-title">Nearby Hospitals</h1>
 
-        <p class="subtitle">
-            Allow location access to search for nearby hospitals.
-        </p>
+  <p class="subtitle">
+    Find hospitals near your current location using GPS and Google Maps.
+  </p>
 
-        <button id="findHospitalsButton" class="primary-button">
-            📍 Find Nearby Hospitals
-        </button>
+  <div id="locationStatus" class="location-status">
+    📍 Location not requested yet.
+  </div>
 
-        <div id="hospitalResults" style="margin-top:18px"></div>
+  <button class="primary-button" id="findHospitalsButton">
+    📍 Find Nearby Hospitals
+  </button>
 
-    </section>
+  <div id="hospitalResults"></div>
+
+  <a class="call-link" href="tel:112">☎ Emergency? Call 112</a>
+
+</section>
+
+<!-- MEDICAL PROFILE -->
+<section id="profileScreen" class="screen hidden">
+
+  <button class="back-button" data-home>← Back to Home</button>
+
+  <h1 class="content-title">Medical Profile</h1>
+
+  <p class="subtitle">
+    Save essential medical information on this device
+    to help communicate important details during an emergency.
+  </p>
+
+  <div class="emergency-note">
+    Your information is saved in this browser using local storage.
+    It is not sent to a hospital or emergency service.
+    This storage is not encrypted.
+  </div>
+
+  <form id="profileForm">
+
+    <label for="fullName">Full Name</label>
+    <input id="fullName" type="text" maxlength="80" placeholder="Enter your name">
+
+    <div class="profile-grid">
+      <div>
+        <label for="age">Age</label>
+        <input id="age" type="number" min="0" max="120" placeholder="Age">
+      </div>
+
+      <div>
+        <label for="bloodGroup">Blood Group</label>
+        <select id="bloodGroup">
+          <option value="">Select</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>O+</option>
+          <option>O-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="allergies">Allergies</label>
+    <textarea id="allergies" placeholder="Mention known allergies"></textarea>
+
+    <label for="conditions">Medical Conditions</label>
+    <textarea id="conditions" placeholder="Mention important medical conditions"></textarea>
+
+    <label for="medications">Current Medications</label>
+    <textarea id="medications" placeholder="List current medications"></textarea>
+
+    <label for="emergencyName">Emergency Contact Name</label>
+    <input id="emergencyName" type="text" maxlength="80" placeholder="Contact person's name">
+
+    <label for="emergencyPhone">Emergency Contact Phone</label>
+    <input id="emergencyPhone" type="tel" maxlength="20" placeholder="Phone number">
+
+    <button class="primary-button" type="submit">
+      Save Medical Profile
+    </button>
+
+  </form>
+
+  <div id="savedProfile" class="result-card hidden"></div>
+
+  <button class="secondary-button" id="deleteProfileButton">
+    Delete Saved Profile
+  </button>
+
+</section>
 
 </main>
 
 <!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav" aria-label="Main navigation">
 
-<nav class="bottom-nav">
+  <button class="nav-item active" data-screen="homeScreen">
+    <span>⌂</span>
+    <small>Home</small>
+  </button>
 
-    <button class="nav-item active" id="homeNav">
-        <span>⌂</span>
-        <small>Home</small>
-    </button>
+  <button class="nav-item" data-screen="firstAidScreen">
+    <span>✚</span>
+    <small>First Aid</small>
+  </button>
 
-    <button class="nav-item" id="firstAidNav">
-        <span>✚</span>
-        <small>First Aid</small>
-    </button>
+  <button class="nav-item" data-screen="hospitalScreen">
+    <span>🏥</span>
+    <small>Hospitals</small>
+  </button>
 
-    <button class="nav-item" id="hospitalNav">
-        <span>◎</span>
-        <small>Hospitals</small>
-    </button>
+  <button class="nav-item" data-screen="profileScreen">
+    <span>👤</span>
+    <small>Profile</small>
+  </button>
 
 </nav>
 
-<div id="toast" class="toast hidden" role="status"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 
-const homeScreen = document.getElementById("homeScreen");
-const symptomScreen = document.getElementById("symptomScreen");
-const firstAidScreen = document.getElementById("firstAidScreen");
-const hospitalScreen = document.getElementById("hospitalScreen");
+/* ELEMENTS */
 
-const symptomsInput = document.getElementById("symptomsInput");
-const locationStatus = document.getElementById("locationStatus");
-const helpResult = document.getElementById("helpResult");
-const hospitalResults = document.getElementById("hospitalResults");
-const toast = document.getElementById("toast");
+const screens = [
+  "homeScreen",
+  "symptomScreen",
+  "firstAidScreen",
+  "hospitalScreen",
+  "profileScreen"
+];
+
+const PROFILE_KEY = "srimedihelp_medical_profile_v1";
 
 let currentPosition = null;
-let toastTimeout;
+let toastTimer = null;
+
+/* TOAST MESSAGE */
 
 function showToast(message) {
-    toast.textContent = message;
-    toast.classList.remove("hidden");
+  const toast = document.getElementById("toast");
 
-    clearTimeout(toastTimeout);
+  toast.textContent = message;
+  toast.classList.remove("hidden");
 
-    toastTimeout = setTimeout(() => {
-        toast.classList.add("hidden");
-    }, 3500);
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3500);
 }
 
-function showScreen(screen, activeNav = null) {
-    [
-        homeScreen,
-        symptomScreen,
-        firstAidScreen,
-        hospitalScreen
-    ].forEach(item => item.classList.add("hidden"));
+/* SCREEN NAVIGATION */
 
-    screen.classList.remove("hidden");
+function showScreen(screenId) {
+  screens.forEach(id => {
+    document.getElementById(id).classList.toggle(
+      "hidden",
+      id !== screenId
+    );
+  });
 
-    document.querySelectorAll(".nav-item").forEach(item => {
-        item.classList.toggle("active", item === activeNav);
-    });
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.screen === screenId
+    );
+  });
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* NAVIGATION */
-
-document.getElementById("homeNav").addEventListener("click", () => {
-    showScreen(homeScreen, document.getElementById("homeNav"));
+document.querySelectorAll("[data-screen]").forEach(button => {
+  button.addEventListener("click", () => {
+    showScreen(button.dataset.screen);
+  });
 });
 
-document.getElementById("firstAidNav").addEventListener("click", () => {
-    showScreen(firstAidScreen, document.getElementById("firstAidNav"));
+document.querySelectorAll("[data-home]").forEach(button => {
+  button.addEventListener("click", () => {
+    showScreen("homeScreen");
+  });
 });
 
-document.getElementById("hospitalNav").addEventListener("click", () => {
-    showScreen(hospitalScreen, document.getElementById("hospitalNav"));
-});
-
-document.getElementById("backButton").addEventListener("click", () => {
-    showScreen(homeScreen, document.getElementById("homeNav"));
-});
-
-document.getElementById("firstAidBack").addEventListener("click", () => {
-    showScreen(homeScreen, document.getElementById("homeNav"));
-});
-
-document.getElementById("hospitalBack").addEventListener("click", () => {
-    showScreen(homeScreen, document.getElementById("homeNav"));
-});
-
-/* SOS */
+/* SOS EMERGENCY */
 
 document.getElementById("sosButton").addEventListener("click", () => {
-    const proceed = confirm(
-        "Medical emergency?\n\n" +
-        "For a life-threatening emergency, call 112 now.\n\n" +
-        "Press OK to open emergency assistance."
-    );
+  showScreen("symptomScreen");
 
-    if (proceed) {
-        showScreen(symptomScreen);
-    }
-});
+  document.getElementById("symptomResult").classList.add("hidden");
 
-/* FIRST AID */
+  showToast("For a life-threatening emergency, call 112 immediately.");
 
-document.getElementById("firstAidButton").addEventListener("click", () => {
-    showScreen(firstAidScreen, document.getElementById("firstAidNav"));
+  document.getElementById("symptomsInput").focus();
 });
 
 /* QUICK SYMPTOMS */
 
-document.querySelectorAll(".symptom-card").forEach(card => {
-    card.addEventListener("click", () => {
-        symptomsInput.value = card.dataset.symptom;
-        helpResult.classList.add("hidden");
-        showScreen(symptomScreen);
-        symptomsInput.focus();
-    });
+document.querySelectorAll("[data-symptom]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("symptomsInput").value =
+      button.dataset.symptom;
+
+    document.getElementById("symptomResult").classList.add("hidden");
+
+    showScreen("symptomScreen");
+  });
+});
+
+/* SYMPTOM SAFETY CHECKER */
+
+document.getElementById("symptomForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const input = document.getElementById("symptomsInput");
+  const result = document.getElementById("symptomResult");
+
+  const symptoms = input.value.trim().toLowerCase();
+
+  if (!symptoms) {
+    showToast("Please describe your symptoms.");
+    return;
+  }
+
+  const emergencyKeywords = [
+    "chest pain",
+    "heart attack",
+    "cannot breathe",
+    "can't breathe",
+    "difficulty breathing",
+    "severe breathing",
+    "unconscious",
+    "not breathing",
+    "stroke",
+    "face drooping",
+    "slurred speech",
+    "severe bleeding",
+    "heavy bleeding",
+    "seizure",
+    "suicide",
+    "overdose",
+    "poisoning"
+  ];
+
+  const urgentKeywords = [
+    "head injury",
+    "fracture",
+    "broken bone",
+    "severe pain",
+    "high fever",
+    "repeated vomiting",
+    "fainting",
+    "severe burn"
+  ];
+
+  const emergency = emergencyKeywords.some(word =>
+    symptoms.includes(word)
+  );
+
+  const urgent = urgentKeywords.some(word =>
+    symptoms.includes(word)
+  );
+
+  result.replaceChildren();
+
+  const heading = document.createElement("h3");
+  const message = document.createElement("p");
+  const action = document.createElement("p");
+
+  if (emergency) {
+    heading.textContent = "⚠ Potential Emergency";
+
+    message.textContent =
+      "Your description contains a possible emergency warning sign.";
+
+    action.textContent =
+      "Call 112 immediately if the person may be in danger. Do not wait for this app. Follow the emergency dispatcher's instructions.";
+
+  } else if (urgent) {
+    heading.textContent = "Medical Attention Recommended";
+
+    message.textContent =
+      "Your description may need prompt medical assessment.";
+
+    action.textContent =
+      "Contact a healthcare professional promptly. If symptoms become severe or worsen, call 112.";
+
+  } else {
+    heading.textContent = "General Health Guidance";
+
+    message.textContent =
+      "No emergency keyword was detected. This does not mean the condition is safe.";
+
+    action.textContent =
+      "Monitor symptoms and seek medical advice if they persist, worsen or concern you. Call 112 for any life-threatening symptoms.";
+  }
+
+  message.style.marginTop = "12px";
+  action.style.marginTop = "12px";
+
+  result.append(heading, message, action);
+
+  if (emergency) {
+    const call = document.createElement("a");
+    call.href = "tel:112";
+    call.textContent = "☎ Call 112";
+    call.className = "call-link";
+    result.appendChild(call);
+  }
+
+  result.classList.remove("hidden");
 });
 
 /* GPS LOCATION */
 
-function requestLocation() {
-    if (!navigator.geolocation) {
-        locationStatus.textContent =
-            "Location is not supported by this browser.";
+function requestLocation(onSuccess) {
+  const status = document.getElementById("locationStatus");
 
-        showToast("GPS is not supported by this browser.");
-        return;
+  if (!navigator.geolocation) {
+    status.textContent = "GPS is not supported by this browser.";
+    showToast("GPS is not supported.");
+    return;
+  }
+
+  status.textContent = "📍 Requesting location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      currentPosition = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      };
+
+      status.textContent =
+        "📍 Your current location has been obtained.";
+
+      showToast("Location obtained successfully.");
+
+      if (typeof onSuccess === "function") {
+        onSuccess();
+      }
+    },
+
+    error => {
+      const messages = {
+        1: "Location permission denied. Enable location access in settings.",
+        2: "Your current location could not be determined.",
+        3: "Location request timed out. Please try again."
+      };
+
+      status.textContent =
+        "📍 " + (messages[error.code] || "Location unavailable.");
+
+      showToast(status.textContent);
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 60000
     }
-
-    locationStatus.textContent = "📍 Requesting location permission...";
-
-    navigator.geolocation.getCurrentPosition(
-        position => {
-            currentPosition = {
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude
-            };
-
-            locationStatus.textContent = "📍 Location available.";
-
-            showToast("Location obtained successfully.");
-        },
-
-        error => {
-            currentPosition = null;
-
-            const messages = {
-                1: "Location permission denied. Enable it in settings.",
-                2: "Current location could not be determined.",
-                3: "Location request timed out. Try again."
-            };
-
-            locationStatus.textContent =
-                "📍 " + (messages[error.code] || "Location unavailable.");
-
-            showToast(locationStatus.textContent);
-        },
-
-        {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 60000
-        }
-    );
+  );
 }
 
-document.getElementById("locationButton")
-    .addEventListener("click", requestLocation);
-
-/* SYMPTOM FORM */
-
-document.getElementById("symptomForm").addEventListener("submit", event => {
-    event.preventDefault();
-
-    const symptoms = symptomsInput.value.trim();
-
-    if (!symptoms) {
-        showToast("Please describe your symptoms.");
-        return;
-    }
-
-    helpResult.replaceChildren();
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Your next steps";
-
-    const description = document.createElement("p");
-    description.style.marginTop = "10px";
-    description.textContent =
-        "This app cannot diagnose medical conditions. " +
-        "For severe, sudden, or worsening symptoms, seek emergency care.";
-
-    const callLink = document.createElement("a");
-    callLink.href = "tel:112";
-    callLink.textContent = "Call 112 for an emergency";
-    callLink.style.display = "inline-block";
-    callLink.style.marginTop = "12px";
-    callLink.style.color = "#d71920";
-    callLink.style.fontWeight = "bold";
-
-    helpResult.append(heading, description, callLink);
-    helpResult.classList.remove("hidden");
-});
-
-/* HOSPITALS */
-
-document.getElementById("hospitalButton").addEventListener("click", () => {
-    showScreen(hospitalScreen, document.getElementById("hospitalNav"));
-});
+/* HOSPITAL FINDER */
 
 document.getElementById("findHospitalsButton")
-    .addEventListener("click", () => {
+  .addEventListener("click", () => {
 
-        if (!currentPosition) {
-            requestLocation();
+    if (!currentPosition) {
+      requestLocation(showHospitals);
+      return;
+    }
 
-            showToast(
-                "Allow location access, then tap Find Nearby Hospitals again."
-            );
+    showHospitals();
+  });
 
-            return;
-        }
+function showHospitals() {
+  if (!currentPosition) return;
 
-        const { latitude, longitude } = currentPosition;
+  const { latitude, longitude } = currentPosition;
 
-        const mapsURL =
-            "https://www.google.com/maps/search/?api=1" +
-            "&query=" + encodeURIComponent(
-                "hospitals near " + latitude + "," + longitude
-            );
+  const mapsURL =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(
+      "hospitals near " + latitude + "," + longitude
+    );
 
-        hospitalResults.replaceChildren();
+  const results = document.getElementById("hospitalResults");
 
-        const card = document.createElement("div");
-        card.className = "hospital-card";
+  results.replaceChildren();
 
-        const heading = document.createElement("h3");
-        heading.textContent = "Hospitals near your location";
+  const card = document.createElement("div");
+  card.className = "result-card";
 
-        const description = document.createElement("p");
-        description.textContent =
-            "Open Google Maps to view nearby hospitals. " +
-            "Check availability and emergency services directly.";
+  const heading = document.createElement("h3");
+  heading.textContent = "🏥 Hospitals near you";
 
-        const link = document.createElement("a");
-        link.href = mapsURL;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open Nearby Hospitals ↗";
+  const description = document.createElement("p");
+  description.textContent =
+    "View nearby hospitals, available routes and contact information using Google Maps. Confirm emergency services and availability directly with the hospital.";
 
-        card.append(heading, description, link);
-        hospitalResults.appendChild(card);
-    });
+  const link = document.createElement("a");
+  link.href = mapsURL;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Open Nearby Hospitals ↗";
+
+  card.append(heading, description, link);
+  results.appendChild(card);
+}
+
+/* MEDICAL PROFILE */
+
+function getProfile() {
+  try {
+    return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+  } catch (error) {
+    return null;
+  }
+}
+
+function displaySavedProfile(profile) {
+  const box = document.getElementById("savedProfile");
+
+  box.replaceChildren();
+
+  if (!profile) {
+    box.classList.add("hidden");
+    return;
+  }
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Saved Medical Information";
+
+  box.appendChild(heading);
+
+  const fields = [
+    ["Name", profile.fullName],
+    ["Age", profile.age],
+    ["Blood Group", profile.bloodGroup],
+    ["Allergies", profile.allergies],
+    ["Medical Conditions", profile.conditions],
+    ["Medications", profile.medications],
+    ["Emergency Contact", profile.emergencyName],
+    ["Contact Phone", profile.emergencyPhone]
+  ];
+
+  fields.forEach(([label, value]) => {
+    if (!value) return;
+
+    const paragraph = document.createElement("div");
+    paragraph.className = "profile-info";
+    paragraph.textContent = label + ": " + value;
+    box.appendChild(paragraph);
+  });
+
+  box.classList.remove("hidden");
+}
+
+function loadProfile() {
+  const profile = getProfile();
+
+  if (!profile) return;
+
+  Object.keys(profile).forEach(key => {
+    const element = document.getElementById(key);
+
+    if (element) {
+      element.value = profile[key];
+    }
+  });
+
+  displaySavedProfile(profile);
+}
+
+document.getElementById("profileForm")
+  .addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const profile = {
+      fullName: document.getElementById("fullName").value.trim(),
+      age: document.getElementById("age").value,
+      bloodGroup: document.getElementById("bloodGroup").value,
+      allergies: document.getElementById("allergies").value.trim(),
+      conditions: document.getElementById("conditions").value.trim(),
+      medications: document.getElementById("medications").value.trim(),
+      emergencyName: document.getElementById("emergencyName").value.trim(),
+      emergencyPhone: document.getElementById("emergencyPhone").value.trim()
+    };
+
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+
+      displaySavedProfile(profile);
+
+      showToast("Medical profile saved successfully.");
+
+    } catch (error) {
+      showToast("Unable to save profile. Browser storage may be unavailable.");
+    }
+  });
+
+document.getElementById("deleteProfileButton")
+  .addEventListener("click", () => {
+
+    if (!getProfile()) {
+      showToast("No saved profile found.");
+      return;
+    }
+
+    if (!confirm("Are you sure you want to delete your medical profile?")) {
+      return;
+    }
+
+    localStorage.removeItem(PROFILE_KEY);
+
+    document.getElementById("profileForm").reset();
+
+    displaySavedProfile(null);
+
+    showToast("Medical profile deleted.");
+  });
+
+loadProfile();
+
+/* INTERNET CONNECTION STATUS */
+
+function updateNetworkStatus() {
+  const status = document.getElementById("networkStatus");
+
+  if (navigator.onLine) {
+    status.textContent = "● Online";
+    status.style.color = "#16875c";
+  } else {
+    status.textContent = "● Offline – Emergency information remains available";
+    status.style.color = "#c91d35";
+  }
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+
+updateNetworkStatus();
+
+/* SERVICE WORKER REGISTRATION */
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("SriMediHelp offline support registered.");
+      })
+      .catch(error => {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
+
 </script>
 
 </body>
