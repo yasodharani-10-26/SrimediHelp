@@ -12,8 +12,8 @@ import {
 import {
   getFirestore,
   doc,
-  getDoc,
   setDoc,
+  getDoc,
   deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
@@ -24,24 +24,23 @@ const firebaseConfig = {
   projectId: "srimedihelp",
   storageBucket: "srimedihelp.firebasestorage.app",
   messagingSenderId: "109138555572",
-  appId: "1:109138555572:web:9e7db92694c47ae5da1de1"
+  appId: "1:109138555572:web:9e7db92694c47ae5da1de1",
+  measurementId: "G-WX9C23TC08"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
 
 export {
-  auth,
-  db,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
   doc,
-  getDoc,
   setDoc,
+  getDoc,
   deleteDoc,
   serverTimestamp
 };
