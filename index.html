@@ -834,17 +834,36 @@ textarea {
   <h1 class="content-title">Medical Profile</h1>
 
   <p class="subtitle">
-    Save essential medical information on this device
-    to help communicate important details during an emergency.
+    Sign in to save and access your medical information through your SriMediHelp account.
   </p>
 
   <div class="emergency-note">
-    Your information is saved in this browser using local storage.
-    It is not sent to a hospital or emergency service.
-    This storage is not encrypted.
+    Your medical profile is stored in your SriMediHelp Firebase Firestore database
+    and linked to your signed-in account. It is not automatically sent to a hospital
+    or emergency service. This app is not an emergency-response service.
   </div>
 
-  <form id="profileForm">
+  <div class="card" id="authPanel">
+    <h3>Login or Create Account</h3>
+    <p style="margin-bottom:14px">Use your email address and password to access your medical profile.</p>
+    <form id="authForm">
+      <label for="authEmail">Email Address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+      <button class="primary-button" type="submit" id="loginButton">Login</button>
+      <button class="secondary-button" type="button" id="registerButton" style="margin-top:12px">Create Account</button>
+    </form>
+    <p id="authMessage" role="status" style="margin-top:12px"></p>
+  </div>
+
+  <div class="card hidden" id="userPanel">
+    <h3>Account</h3>
+    <p id="signedInEmail"></p>
+    <button class="secondary-button" type="button" id="logoutButton" style="margin-top:14px">Logout</button>
+  </div>
+
+  <form id="profileForm" class="hidden">
 
     <label for="fullName">Full Name</label>
     <input id="fullName" type="text" maxlength="80" placeholder="Enter your name">
@@ -895,7 +914,7 @@ textarea {
 
   <div id="savedProfile" class="result-card hidden"></div>
 
-  <button class="secondary-button" id="deleteProfileButton">
+  <button class="secondary-button hidden" id="deleteProfileButton" type="button">
     Delete Saved Profile
   </button>
 
@@ -930,8 +949,22 @@ textarea {
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-<script>
+<script type="module">
 "use strict";
+
+import {
+  auth,
+  db,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  doc,
+  getDoc,
+  setDoc,
+  deleteDoc,
+  serverTimestamp
+} from "./firebase.js";
 
 /* ELEMENTS */
 
@@ -943,7 +976,7 @@ const screens = [
   "profileScreen"
 ];
 
-const PROFILE_KEY = "srimedihelp_medical_profile_v1";
+let currentUser = null;
 
 let currentPosition = null;
 let toastTimer = null;
@@ -1223,19 +1256,65 @@ function showHospitals() {
   results.appendChild(card);
 }
 
-/* MEDICAL PROFILE */
+/* FIREBASE AUTHENTICATION AND CLOUD MEDICAL PROFILE */
 
-function getProfile() {
+const authPanel = document.getElementById("authPanel");
+const userPanel = document.getElementById("userPanel");
+const authForm = document.getElementById("authForm");
+const authMessage = document.getElementById("authMessage");
+const profileForm = document.getElementById("profileForm");
+const deleteProfileButton = document.getElementById("deleteProfileButton");
+
+function showAuthMessage(message, isError = false) {
+  authMessage.textContent = message;
+  authMessage.style.color = isError ? "#c91d35" : "#16875c";
+}
+
+function firebaseErrorMessage(error) {
+  const messages = {
+    "auth/email-already-in-use": "This email already has an account. Please log in.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Use a password with at least 6 characters.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/user-not-found": "No account found. Please create an account first.",
+    "auth/wrong-password": "Email or password is incorrect.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Network error. Check your internet connection."
+  };
+  return messages[error.code] || error.message || "Something went wrong. Please try again.";
+}
+
+async function loadProfile() {
+  if (!currentUser) return;
+
   try {
-    return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+    const profileRef = doc(db, "medicalProfiles", currentUser.uid);
+    const snapshot = await getDoc(profileRef);
+
+    if (!snapshot.exists()) {
+      profileForm.reset();
+      displaySavedProfile(null);
+      return;
+    }
+
+    const profile = snapshot.data();
+    [
+      "fullName", "age", "bloodGroup", "allergies", "conditions",
+      "medications", "emergencyName", "emergencyPhone"
+    ].forEach(key => {
+      const element = document.getElementById(key);
+      if (element) element.value = profile[key] || "";
+    });
+
+    displaySavedProfile(profile);
   } catch (error) {
-    return null;
+    console.error("Firestore profile read failed:", error);
+    showToast("Unable to load your cloud profile. Check your connection and Firestore rules.");
   }
 }
 
 function displaySavedProfile(profile) {
   const box = document.getElementById("savedProfile");
-
   box.replaceChildren();
 
   if (!profile) {
@@ -1245,7 +1324,6 @@ function displaySavedProfile(profile) {
 
   const heading = document.createElement("h3");
   heading.textContent = "Saved Medical Information";
-
   box.appendChild(heading);
 
   const fields = [
@@ -1261,7 +1339,6 @@ function displaySavedProfile(profile) {
 
   fields.forEach(([label, value]) => {
     if (!value) return;
-
     const paragraph = document.createElement("div");
     paragraph.className = "profile-info";
     paragraph.textContent = label + ": " + value;
@@ -1271,72 +1348,117 @@ function displaySavedProfile(profile) {
   box.classList.remove("hidden");
 }
 
-function loadProfile() {
-  const profile = getProfile();
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
 
-  if (!profile) return;
+  try {
+    showAuthMessage("Logging in...");
+    await signInWithEmailAndPassword(auth, email, password);
+    showAuthMessage("Login successful.");
+    authForm.reset();
+  } catch (error) {
+    showAuthMessage(firebaseErrorMessage(error), true);
+  }
+});
 
-  Object.keys(profile).forEach(key => {
-    const element = document.getElementById(key);
+document.getElementById("registerButton").addEventListener("click", async () => {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
 
-    if (element) {
-      element.value = profile[key];
-    }
-  });
+  if (!email || !password) {
+    showAuthMessage("Enter your email and password to create an account.", true);
+    return;
+  }
 
-  displaySavedProfile(profile);
-}
+  try {
+    showAuthMessage("Creating your account...");
+    await createUserWithEmailAndPassword(auth, email, password);
+    showAuthMessage("Account created successfully.");
+    authForm.reset();
+  } catch (error) {
+    showAuthMessage(firebaseErrorMessage(error), true);
+  }
+});
 
-document.getElementById("profileForm")
-  .addEventListener("submit", event => {
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    showToast("You have been logged out.");
+  } catch (error) {
+    showToast(firebaseErrorMessage(error));
+  }
+});
 
-    event.preventDefault();
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
 
-    const profile = {
-      fullName: document.getElementById("fullName").value.trim(),
-      age: document.getElementById("age").value,
-      bloodGroup: document.getElementById("bloodGroup").value,
-      allergies: document.getElementById("allergies").value.trim(),
-      conditions: document.getElementById("conditions").value.trim(),
-      medications: document.getElementById("medications").value.trim(),
-      emergencyName: document.getElementById("emergencyName").value.trim(),
-      emergencyPhone: document.getElementById("emergencyPhone").value.trim()
-    };
-
-    try {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-
-      displaySavedProfile(profile);
-
-      showToast("Medical profile saved successfully.");
-
-    } catch (error) {
-      showToast("Unable to save profile. Browser storage may be unavailable.");
-    }
-  });
-
-document.getElementById("deleteProfileButton")
-  .addEventListener("click", () => {
-
-    if (!getProfile()) {
-      showToast("No saved profile found.");
-      return;
-    }
-
-    if (!confirm("Are you sure you want to delete your medical profile?")) {
-      return;
-    }
-
-    localStorage.removeItem(PROFILE_KEY);
-
-    document.getElementById("profileForm").reset();
-
+  if (user) {
+    authPanel.classList.add("hidden");
+    userPanel.classList.remove("hidden");
+    profileForm.classList.remove("hidden");
+    deleteProfileButton.classList.remove("hidden");
+    document.getElementById("signedInEmail").textContent = "Signed in as: " + user.email;
+    await loadProfile();
+  } else {
+    authPanel.classList.remove("hidden");
+    userPanel.classList.add("hidden");
+    profileForm.classList.add("hidden");
+    deleteProfileButton.classList.add("hidden");
+    profileForm.reset();
     displaySavedProfile(null);
+  }
+});
 
-    showToast("Medical profile deleted.");
-  });
+profileForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-loadProfile();
+  if (!currentUser) {
+    showToast("Please log in before saving your medical profile.");
+    return;
+  }
+
+  const profile = {
+    fullName: document.getElementById("fullName").value.trim(),
+    age: document.getElementById("age").value,
+    bloodGroup: document.getElementById("bloodGroup").value,
+    allergies: document.getElementById("allergies").value.trim(),
+    conditions: document.getElementById("conditions").value.trim(),
+    medications: document.getElementById("medications").value.trim(),
+    emergencyName: document.getElementById("emergencyName").value.trim(),
+    emergencyPhone: document.getElementById("emergencyPhone").value.trim(),
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    await setDoc(doc(db, "medicalProfiles", currentUser.uid), profile, { merge: true });
+    displaySavedProfile(profile);
+    showToast("Medical profile saved to Firebase Firestore.");
+  } catch (error) {
+    console.error("Firestore profile save failed:", error);
+    showToast("Unable to save to Firestore. Check your internet connection and security rules.");
+  }
+});
+
+deleteProfileButton.addEventListener("click", async () => {
+  if (!currentUser) {
+    showToast("Please log in first.");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to delete your cloud medical profile?")) return;
+
+  try {
+    await deleteDoc(doc(db, "medicalProfiles", currentUser.uid));
+    profileForm.reset();
+    displaySavedProfile(null);
+    showToast("Your Firestore medical profile has been deleted.");
+  } catch (error) {
+    console.error("Firestore profile delete failed:", error);
+    showToast("Unable to delete the cloud profile. Check your Firestore rules.");
+  }
+});
 
 /* INTERNET CONNECTION STATUS */
 
