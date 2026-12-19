@@ -36,7 +36,8 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 85px;
+  padding-bottom: 0;
+  padding-left: 250px;
 }
 
 button, input, textarea, select {
@@ -542,6 +543,50 @@ textarea {
     height: 195px;
   }
 }
+
+/* SIDEBAR NAVIGATION */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 70px;
+  bottom: 0;
+  width: 230px;
+  padding: 18px 12px;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  z-index: 19;
+  overflow-y: auto;
+}
+.sidebar .nav-item {
+  width: 100%;
+  min-width: 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 13px 12px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  color: #555b6b;
+  font-size: 14px;
+}
+.sidebar .nav-item span { font-size: 18px; width: 20px; }
+.sidebar .nav-item small { font-size: 14px; }
+.sidebar .nav-item.active { background: #fff0f2; color: var(--red); }
+.feature-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.timer-panel { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.timer-display { font-size:32px; font-weight:800; color:var(--red); min-width:110px; }
+.reminder-row { display:flex; justify-content:space-between; gap:12px; align-items:center; border:1px solid var(--border); padding:13px; border-radius:12px; margin-top:10px; }
+.reminder-row button { border:0; background:#fff0f2; color:var(--red); padding:8px 12px; border-radius:8px; }
+#prescriptionPreview { max-width:100%; max-height:300px; display:block; margin:12px 0; border-radius:12px; }
+@media(max-width:700px) {
+  body { padding-left:0; padding-bottom:0; }
+  .sidebar { top:70px; bottom:auto; width:100%; height:62px; padding:5px 8px; display:flex; overflow-x:auto; border-right:0; border-bottom:1px solid var(--border); }
+  .sidebar .nav-item { flex:0 0 auto; width:auto; margin:0 3px; padding:9px 11px; flex-direction:column; gap:2px; }
+  .sidebar .nav-item span { width:auto; font-size:18px; }
+  .sidebar .nav-item small { font-size:10px; white-space:nowrap; }
+  .container { padding-top:18px; }
+}
+
 </style>
 </head>
 
@@ -554,6 +599,17 @@ textarea {
   </div>
   <a href="tel:112" class="call-button">☎ Call 112</a>
 </header>
+
+
+<nav class="sidebar" aria-label="Main navigation">
+  <button class="nav-item active" data-screen="homeScreen"><span>▦</span><small>Overview</small></button>
+  <button class="nav-item" data-screen="medicationScreen"><span>💊</span><small>Medication Reminders</small></button>
+  <button class="nav-item" data-screen="scanScreen"><span>▣</span><small>Scan Prescription</small></button>
+  <button class="nav-item" data-screen="symptomScreen"><span>🩺</span><small>Symptom Checker</small></button>
+  <button class="nav-item" data-screen="firstAidScreen"><span>♡</span><small>First Aid & Timers</small></button>
+  <button class="nav-item" data-screen="hospitalScreen"><span>⌖</span><small>Hospitals & Helplines</small></button>
+  <button class="nav-item" data-screen="profileScreen"><span>♙</span><small>Medical Profile</small></button>
+</nav>
 
 <main class="container">
 
@@ -800,6 +856,17 @@ textarea {
     </div>
   </details>
 
+  <div class="card">
+    <h2 class="section-heading">First Aid Timer</h2>
+    <p class="subtitle">Use this to time an event such as a seizure. Call 112 when emergency help is needed; do not delay calling to use the timer.</p>
+    <div class="timer-panel">
+      <div id="aidTimerDisplay" class="timer-display" aria-live="off">00:00</div>
+      <button class="primary-button" style="width:auto" id="startAidTimer" type="button">Start</button>
+      <button class="secondary-button" style="width:auto;margin:0" id="stopAidTimer" type="button">Stop</button>
+      <button class="secondary-button" style="width:auto;margin:0" id="resetAidTimer" type="button">Reset</button>
+    </div>
+  </div>
+
 </section>
 
 <!-- HOSPITAL FINDER -->
@@ -823,8 +890,45 @@ textarea {
 
   <div id="hospitalResults"></div>
 
-  <a class="call-link" href="tel:112">☎ Emergency? Call 112</a>
+  <div class="card">
+    <h2 class="section-heading">Emergency Helplines – India</h2>
+    <a class="call-link" href="tel:112">☎ 112 – Emergency Response</a>
+    <a class="call-link" href="tel:108">☎ 108 – Ambulance (availability varies by state)</a>
+    <p class="subtitle" style="margin-top:12px">If 108 is unavailable in your area, call 112. Verify local service availability.</p>
+  </div>
 
+</section>
+
+
+<!-- MEDICATION REMINDERS -->
+<section id="medicationScreen" class="screen hidden">
+  <h1 class="content-title">Medication Reminders</h1>
+  <p class="subtitle">Create reminders for medicines prescribed to you. This is a personal reminder tool, not medical advice.</p>
+  <div class="emergency-note">Enter the medicine and schedule exactly as instructed by your healthcare professional. SriMediHelp does not recommend doses.</div>
+  <form id="medicationForm" class="card">
+    <label for="medicineName">Medicine name</label><input id="medicineName" maxlength="100" required placeholder="Medicine name">
+    <label for="medicineDose">Dose / instructions (as prescribed)</label><input id="medicineDose" maxlength="100" placeholder="e.g. 1 tablet">
+    <label for="medicineTime">Reminder time</label><input id="medicineTime" type="time" required>
+    <button class="primary-button" type="submit">Add Reminder</button>
+  </form>
+  <button class="secondary-button" id="enableNotifications" type="button">Enable browser notifications</button>
+  <p class="subtitle">Reminders work while this website is open in a supported browser. They are not guaranteed when the browser is closed or the device is offline.</p>
+  <div id="medicationList"></div>
+</section>
+
+<!-- PRESCRIPTION SCANNER -->
+<section id="scanScreen" class="screen hidden">
+  <h1 class="content-title">Scan Prescription</h1>
+  <p class="subtitle">Upload or photograph a prescription to extract text for easier reading.</p>
+  <div class="emergency-note">OCR can misread medicine names, strengths and instructions. Always verify every detail with the original prescription and a pharmacist or doctor. Do not use extracted text to decide a dose.</div>
+  <div class="card">
+    <label for="prescriptionFile">Choose prescription image</label>
+    <input id="prescriptionFile" type="file" accept="image/*" capture="environment">
+    <img id="prescriptionPreview" class="hidden" alt="Prescription preview">
+    <button class="primary-button" id="scanPrescriptionButton" type="button">Extract Text</button>
+    <p id="scanStatus" role="status" style="margin-top:12px"></p>
+    <textarea id="prescriptionText" placeholder="Extracted text appears here. Check it against the original." rows="10"></textarea>
+  </div>
 </section>
 
 <!-- MEDICAL PROFILE -->
@@ -923,31 +1027,6 @@ textarea {
 
 </main>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" aria-label="Main navigation">
-
-  <button class="nav-item active" data-screen="homeScreen">
-    <span>⌂</span>
-    <small>Home</small>
-  </button>
-
-  <button class="nav-item" data-screen="firstAidScreen">
-    <span>✚</span>
-    <small>First Aid</small>
-  </button>
-
-  <button class="nav-item" data-screen="hospitalScreen">
-    <span>🏥</span>
-    <small>Hospitals</small>
-  </button>
-
-  <button class="nav-item" data-screen="profileScreen">
-    <span>👤</span>
-    <small>Profile</small>
-  </button>
-
-</nav>
-
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -971,6 +1050,8 @@ import {
 
 const screens = [
   "homeScreen",
+  "medicationScreen",
+  "scanScreen",
   "symptomScreen",
   "firstAidScreen",
   "hospitalScreen",
@@ -1460,6 +1541,104 @@ deleteProfileButton.addEventListener("click", async () => {
     showToast("Unable to delete the cloud profile. Check your Firestore rules.");
   }
 });
+
+
+/* MEDICATION REMINDERS: local browser storage */
+const medicationStorageKey = "srimedihelpMedicationReminders";
+let medicationReminders = [];
+try { medicationReminders = JSON.parse(localStorage.getItem(medicationStorageKey) || "[]"); } catch { medicationReminders = []; }
+function saveMedicationReminders() { localStorage.setItem(medicationStorageKey, JSON.stringify(medicationReminders)); }
+function renderMedicationReminders() {
+  const list = document.getElementById("medicationList");
+  if (!list) return;
+  list.replaceChildren();
+  if (!medicationReminders.length) { list.textContent = "No reminders added yet."; return; }
+  medicationReminders.forEach(item => {
+    const row = document.createElement("div"); row.className = "reminder-row";
+    const info = document.createElement("div");
+    const name = document.createElement("strong"); name.textContent = item.name;
+    const detail = document.createElement("p"); detail.textContent = `${item.dose || "No dose details"} · ${item.time}`;
+    info.append(name, detail);
+    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Delete";
+    remove.addEventListener("click", () => { medicationReminders = medicationReminders.filter(x => x.id !== item.id); saveMedicationReminders(); renderMedicationReminders(); });
+    row.append(info, remove); list.append(row);
+  });
+}
+document.getElementById("medicationForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("medicineName").value.trim();
+  const dose = document.getElementById("medicineDose").value.trim();
+  const time = document.getElementById("medicineTime").value;
+  if (!name || !time) return;
+  medicationReminders.push({ id: Date.now().toString(), name, dose, time, lastAlertDate: "" });
+  saveMedicationReminders(); renderMedicationReminders(); event.target.reset(); showToast("Medication reminder added.");
+});
+document.getElementById("enableNotifications").addEventListener("click", async () => {
+  if (!("Notification" in window)) { showToast("This browser does not support notifications."); return; }
+  const permission = await Notification.requestPermission();
+  showToast(permission === "granted" ? "Notifications enabled while the site is active." : "Notification permission was not granted.");
+});
+function checkMedicationReminders() {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const today = now.toDateString();
+  medicationReminders.forEach(item => {
+    if (item.time === time && item.lastAlertDate !== today) {
+      const message = `${item.name}${item.dose ? " — " + item.dose : ""}. Follow your prescription.`;
+      if ("Notification" in window && Notification.permission === "granted") new Notification("SriMediHelp medication reminder", { body: message });
+      else showToast("Medication reminder: " + message);
+      item.lastAlertDate = today;
+    }
+  });
+  saveMedicationReminders();
+}
+renderMedicationReminders();
+setInterval(checkMedicationReminders, 30000);
+
+/* PRESCRIPTION IMAGE OCR */
+const prescriptionFile = document.getElementById("prescriptionFile");
+const prescriptionPreview = document.getElementById("prescriptionPreview");
+let prescriptionImageUrl = "";
+prescriptionFile.addEventListener("change", () => {
+  const file = prescriptionFile.files?.[0];
+  if (!file) return;
+  if (prescriptionImageUrl) URL.revokeObjectURL(prescriptionImageUrl);
+  prescriptionImageUrl = URL.createObjectURL(file);
+  prescriptionPreview.src = prescriptionImageUrl;
+  prescriptionPreview.classList.remove("hidden");
+  document.getElementById("prescriptionText").value = "";
+  document.getElementById("scanStatus").textContent = "Image ready. Select Extract Text.";
+});
+document.getElementById("scanPrescriptionButton").addEventListener("click", async () => {
+  if (!prescriptionFile.files?.[0]) { showToast("Choose a prescription image first."); return; }
+  const status = document.getElementById("scanStatus");
+  const output = document.getElementById("prescriptionText");
+  status.textContent = "Loading text recognition. Internet connection is required for the OCR library.";
+  try {
+    const Tesseract = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js");
+    const result = await Tesseract.recognize(prescriptionFile.files[0], "eng", { logger: info => { if (info.status) status.textContent = info.status + (info.progress ? ` ${Math.round(info.progress * 100)}%` : ""); } });
+    output.value = result.data.text || "No readable text found. Try a clearer image.";
+    status.textContent = "Text extraction finished. Verify all details against the original prescription.";
+  } catch (error) {
+    console.error("Prescription OCR failed:", error);
+    status.textContent = "Could not extract text. Check your internet connection and try a clearer image.";
+  }
+});
+
+/* FIRST AID STOPWATCH */
+let aidTimerSeconds = 0;
+let aidTimerInterval = null;
+function renderAidTimer() {
+  const mins = String(Math.floor(aidTimerSeconds / 60)).padStart(2, "0");
+  const secs = String(aidTimerSeconds % 60).padStart(2, "0");
+  document.getElementById("aidTimerDisplay").textContent = `${mins}:${secs}`;
+}
+document.getElementById("startAidTimer").addEventListener("click", () => {
+  if (aidTimerInterval) return;
+  aidTimerInterval = setInterval(() => { aidTimerSeconds++; renderAidTimer(); }, 1000);
+});
+document.getElementById("stopAidTimer").addEventListener("click", () => { clearInterval(aidTimerInterval); aidTimerInterval = null; });
+document.getElementById("resetAidTimer").addEventListener("click", () => { clearInterval(aidTimerInterval); aidTimerInterval = null; aidTimerSeconds = 0; renderAidTimer(); });
 
 /* INTERNET CONNECTION STATUS */
 
